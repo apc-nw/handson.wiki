@@ -55,3 +55,37 @@
 "{{ k }}","{{ v["macaddress"] }}",**********,**********
 {% endfor %}
 ```
+
+
+# 答えは↓へスクロール
+## playbook （option2.yml）
+```yaml
+---
+- hosts: vsrx
+  gather_facts: no
+  connection: local
+  
+  tasks:
+    - name: get facts
+      junos_facts:
+        provider: "{{ cli }}"
+
+    - name: template
+      template:
+        src: "./template_option.txt"
+        dest: "./iflist_{{ inventory_hostname }}.csv"
+
+  vars:
+    cli:
+      host: "{{ inventory_hostname }}"
+      username: "{{ ansible_user }}"
+      password: "{{ ansible_password }}"
+```
+
+## テンプレートファイル
+```
+"InterfaceName","MacAddress","OperationStatus","Speed"
+{% for k,v in ansible_net_interfaces.items() %}
+"{{ k }}","{{ v["macaddress"] }}","{{ v["oper-status"] }}","{{ v["speed"] }}"
+{% endfor %}
+```
