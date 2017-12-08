@@ -15,4 +15,6 @@
 - ファイル `iflist_172.16.0.1.csv` の内容を確認し、インターフェース情報が出力されたことを確認する。
 
 # ヒント
-- 
+## テンプレートファイル
+- csv ファイルのフォーマットは [template モジュール](http://docs.ansible.com/ansible/latest/template_module.html)のフォーマットとして定義できる
+- `template` モジュールでは `src` オプションでテンプレートファイル名を、 `dst` オプションで出力先ファイル名を指定する
