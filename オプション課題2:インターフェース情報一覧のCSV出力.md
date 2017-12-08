@@ -57,8 +57,45 @@
 ```
 
 
-# 答えは↓へスクロール
-## playbook （option2.yml）
+***
+# 答えは下へスクロール
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## playbookの解答例（option2.yml）
 ```yaml
 ---
 - hosts: vsrx
@@ -82,7 +119,7 @@
       password: "{{ ansible_password }}"
 ```
 
-## テンプレートファイル（template_option2.txt）
+## テンプレートファイルの解答例（template_option2.txt）
 ```
 "InterfaceName","MacAddress","OperationStatus","Speed"
 {% for k,v in ansible_net_interfaces.items() %}
