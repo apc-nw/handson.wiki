@@ -52,7 +52,7 @@
 ```csv
 "InterfaceName","MacAddress","OperationStatus","Speed"
 {% for k, v in ansible_net_interfaces.items() %}
-"{{ k }}","{{ v["macaddress"] }}",**********,**********
+"{{ k }}","{{ v["macaddress"] }}","{{ v["oper-status"] }}",**********
 {% endfor %}
 ```
 
