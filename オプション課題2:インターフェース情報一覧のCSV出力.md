@@ -1,5 +1,6 @@
 # 要件
 - インターフェース情報一覧をCSVファイルに出力する
+- 出力ファイル名は `iflist_172.16.0.1.csv`
 - フォーマット（出力サンプル）
 ```
 "InterfaceName","MacAddress","OperationStatus","Speed"
@@ -8,9 +9,10 @@
 "ge-0/0/1","08:00:27:c8:f7:21","up","1000mbps"
 "ge-0/0/0","08:00:27:ae:f4:51","up","1000mbps"
 ```
+- [junos_facts モジュール](http://docs.ansible.com/ansible/latest/junos_facts_module.html)を利用する
 
 # 事後確認
 - ファイル `iflist_172.16.0.1.csv` の内容を確認し、インターフェース情報が出力されたことを確認する。
 
 # ヒント
-- インターフェース情報は [junos_facts モジュール](http://docs.ansible.com/ansible/latest/junos_facts_module.html)で、収集可能。
+- 
