@@ -43,8 +43,8 @@
 }
 ```
 - 上記にある `ansible_facts` 配下はファクトと呼ばれる特殊な変数で、`"{{ ansible_net_interfaces }}"` のように指定することで、playbookやテンプレートファイルから値を呼び出すことができる。
-- csv ファイルのフォーマットは jinja2 のテンプレートで作成し、[template モジュール](http://docs.ansible.com/ansible/latest/template_module.html)の `src` オプションでテンプレートファイル名を指定する。
-- `template` モジュールでは `src` オプションでテンプレートファイル名を、 `dst` オプションで出力先ファイル名を指定する。
+- csv ファイルのフォーマットは jinja2 のテンプレートで作成し、[template モジュール](http://docs.ansible.com/ansible/latest/template_module.html)の `src` オプションでで指定する。
+- `template` モジュールでは `dst` オプションで出力先ファイル名を指定する。
 
 ## テンプレートファイル
 - 以下のような内容で定義する
@@ -72,7 +72,7 @@
 
     - name: template
       template:
-        src: "./template_option.txt"
+        src: "./template_option2.txt"
         dest: "./iflist_{{ inventory_hostname }}.csv"
 
   vars:
@@ -82,7 +82,7 @@
       password: "{{ ansible_password }}"
 ```
 
-## テンプレートファイル
+## テンプレートファイル（template_option2.txt）
 ```
 "InterfaceName","MacAddress","OperationStatus","Speed"
 {% for k,v in ansible_net_interfaces.items() %}
