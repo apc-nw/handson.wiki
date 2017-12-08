@@ -42,6 +42,7 @@
         （～略～）
     }
 ```
+- 上記にある `ansible_facts` 配下はファクトと呼ばれる特殊な変数で、`"{{ ansible_net_interfaces }}"` のように指定することで、playbookやテンプレートファイルから値を呼び出すことができる。
 - csv ファイルのフォーマットは jinja2 のテンプレートで作成し、[template モジュール](http://docs.ansible.com/ansible/latest/template_module.html)の `src` オプションでテンプレートファイル名を指定する。
 - `template` モジュールでは `src` オプションでテンプレートファイル名を、 `dst` オプションで出力先ファイル名を指定する。
 
