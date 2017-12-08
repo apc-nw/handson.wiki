@@ -18,29 +18,29 @@
 ## playbook
 - `junos_facts` モジュールでの認証情報の指定方法は `junos_command` モジュールなどと同じ。
 - `junos_facts` モジュールでは以下のような構造で、情報を取得できる。
-```json
-    "ansible_facts": {
-        （～略～）
-        "ansible_net_interfaces": {
-            "ge-0/0/0": {
-                "admin-status": "up",
-                "macaddress": "08:00:27:ae:f4:51",
-                "mtu": "1514",
-                "oper-status": "up",
-                "speed": "1000mbps",
-                "type": null
-            },
-            "ge-0/0/1": {
-                "admin-status": "up",
-                "macaddress": "08:00:27:c8:f7:21",
-                "mtu": "1514",
-                "oper-status": "up",
-                "speed": "1000mbps",
-                "type": null
-            }
+```javascript
+"ansible_facts": {
+    （～略～）
+    "ansible_net_interfaces": {
+        "ge-0/0/0": {
+            "admin-status": "up",
+            "macaddress": "08:00:27:ae:f4:51",
+            "mtu": "1514",
+            "oper-status": "up",
+            "speed": "1000mbps",
+            "type": null
         },
-        （～略～）
-    }
+        "ge-0/0/1": {
+            "admin-status": "up",
+            "macaddress": "08:00:27:c8:f7:21",
+            "mtu": "1514",
+            "oper-status": "up",
+            "speed": "1000mbps",
+            "type": null
+        }
+    },
+    （～略～）
+}
 ```
 - 上記にある `ansible_facts` 配下はファクトと呼ばれる特殊な変数で、`"{{ ansible_net_interfaces }}"` のように指定することで、playbookやテンプレートファイルから値を呼び出すことができる。
 - csv ファイルのフォーマットは jinja2 のテンプレートで作成し、[template モジュール](http://docs.ansible.com/ansible/latest/template_module.html)の `src` オプションでテンプレートファイル名を指定する。
