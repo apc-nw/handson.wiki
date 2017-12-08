@@ -12,9 +12,19 @@
 ```
 
 # 事後確認
-- ファイル `iflist_172.16.0.1.csv` の内容を確認し、インターフェース情報が出力されたことを確認する。
+- playbook実行後、ファイル `iflist_172.16.0.1.csv` の内容を確認し、インターフェース情報が出力されたことを確認する。
 
 # ヒント
+## playbook
+- ` junos_facts` モジュールでの認証情報の指定方法は `junos_command` モジュールなどと同じ。
+-　
+- csv ファイルのフォーマットは jinja2 のテンプレートで作成し、[template モジュール](http://docs.ansible.com/ansible/latest/template_module.html)の `src` オプションでテンプレートファイル名を指定する。
+- `template` モジュールでは `src` オプションでテンプレートファイル名を、 `dst` オプションで出力先ファイル名を指定する。
+
 ## テンプレートファイル
-- csv ファイルのフォーマットは [template モジュール](http://docs.ansible.com/ansible/latest/template_module.html)のフォーマットとして定義できる
-- `template` モジュールでは `src` オプションでテンプレートファイル名を、 `dst` オプションで出力先ファイル名を指定する
+```
+"InterfaceName","MacAddress","OperationStatus","Speed"
+{% for k, v in ansible_net_interfaces.items()  %}
+"{{ k }}","{{ v["macaddress"] }}","{{ v["oper-status"] }}","{{ v["speed"] }}"
+{% endfor %}
+```
