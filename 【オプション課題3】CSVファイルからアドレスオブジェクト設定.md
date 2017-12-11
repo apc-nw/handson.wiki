@@ -1,6 +1,9 @@
 # 要件
 - CSVファイル `addr.csv` に書かれた `zoen,name,addresss` の情報を読み込んで、アドレスオブジェクトとして登録する。
 
+# 事後確認
+- playbook実行後、vsrx1 の `> show configuration security address-book` コマンドで アドレスオブジェクトが追加されたことを確認する
+
 ## playbookの解答例（option3.yml）
 ```yaml
 ---
@@ -24,9 +27,10 @@
       password: "{{ ansible_password }}"
 ```
 
-## CSVファイルの例（addr3.csv）
+## CSVファイルの例（addr.csv）
 ```
 test-zone,host1,192.168.0.1
 test-zone,host2,192.168.0.2
 test-zone,host3,192.168.0.3
 ```
+
