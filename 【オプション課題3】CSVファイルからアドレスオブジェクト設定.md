@@ -1,5 +1,5 @@
 # 要件
-- CSVファイル `addr.csv` に書かれた `zoen,name,addresss` の情報を読み込んで、アドレスオブジェクトとして登録する。
+- CSVファイル `addr.csv` に定義した `zoen,name,addresss` の情報を読み込んで、アドレスオブジェクトとして登録する。
 
 # 事後確認
 - playbook実行後、vsrx1 の `> show configuration security address-book` コマンドで アドレスオブジェクトが追加されたことを確認する
